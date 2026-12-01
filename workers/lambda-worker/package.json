@@ -1,0 +1,13 @@
+{
+  "name": "cloud-burst-lambda-worker",
+  "version": "1.0.0",
+  "description": "AWS Lambda Burst Worker for Image Compression",
+  "main": "index.js",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.750.0",
+    "@aws-sdk/client-sqs": "^3.750.0",
+    "@img/sharp-libvips-linux-x64": "^1.0.4",
+    "@img/sharp-linux-x64": "^0.33.5",
+    "sharp": "^0.33.5"
+  }
+}
