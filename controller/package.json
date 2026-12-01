@@ -1,0 +1,11 @@
+{
+  "name": "cloud-burst-controller",
+  "version": "1.0.0",
+  "description": "Autoscaling Controller for Hybrid Cloud Bursting",
+  "main": "src/controller.js",
+  "dependencies": {
+    "@aws-sdk/client-lambda": "^3.750.0",
+    "@aws-sdk/client-sqs": "^3.750.0",
+    "dotenv": "^16.4.7"
+  }
+}
