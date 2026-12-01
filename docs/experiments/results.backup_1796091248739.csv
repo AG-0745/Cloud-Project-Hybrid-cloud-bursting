@@ -1,0 +1,4 @@
+experimentId,mode,pattern,totalJobs,completedJobs,p50_ms,p95_ms,avg_ms,totalDurationSec,estimatedCostUsd
+local_steady_1796091086667,local,steady,15,15,624,683,563,32.4,0.000000
+local_spike_1796091125245,local,spike,25,25,1804,3714,2256,5.2,0.000000
+local_ramp_1796091136546,local,ramp,25,25,488,649,444,22.3,0.000000

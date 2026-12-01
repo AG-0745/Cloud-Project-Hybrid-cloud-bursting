@@ -1,0 +1,9 @@
+experimentId,mode,pattern,totalJobs,completedJobs,p50_ms,p95_ms,avg_ms,totalDurationSec,estimatedCostUsd
+local_steady_1796090740456,local,steady,15,15,654,962,624,31.9,0.000000
+local_spike_1796090778434,local,spike,25,25,1644,1727,1384,3.5,0.000000
+local_ramp_1796090788050,local,ramp,25,25,593,945,598,22.7,0.000000
+hybrid_steady_1796090821332,hybrid,steady,15,15,839,13636,4227,32.1,0.000040
+hybrid_spike_1796090866033,hybrid,spike,25,25,1446,2883,1668,4.2,0.000050
+hybrid_ramp_1796090876313,hybrid,ramp,25,25,462,945,512,22.4,0.000026
+cloud_steady_1796090950300,cloud,steady,15,15,656,1032,715,32.0,0.000042
+cloud_spike_1796090993482,cloud,spike,25,25,1591,1652,1540,3.5,0.000070
