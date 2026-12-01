@@ -1,0 +1,13 @@
+{
+  "name": "cloud-burst-load-generator",
+  "version": "1.0.0",
+  "description": "Synthetic Workload Generator and Experiment Suite",
+  "main": "runner.js",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.750.0",
+    "@aws-sdk/client-sqs": "^3.750.0",
+    "@aws-sdk/client-lambda": "^3.750.0",
+    "dotenv": "^16.4.7",
+    "sharp": "^0.33.5"
+  }
+}
