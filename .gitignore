@@ -20,3 +20,6 @@ Thumbs.db
 # Experiment runtime logs (keep results.csv tracked)
 logs/
 !docs/experiments/results.csv
+
+# Keep Viva Q&A local only (not pushed to GitHub)
+docs/VIVA_100_QUESTIONS_AND_ANSWERS.md
