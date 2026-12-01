@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Bursting Observability Dashboard</title>
+  <script src="chart.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --green: #10b981;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 24px; }
+    
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 24px; font-weight: 700; }
+    .badge { padding: 6px 14px; border-radius: 9999px; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
+    .badge-off { background: rgba(16, 185, 129, 0.2); color: var(--green); border: 1px solid var(--green); }
+    .badge-on { background: rgba(245, 158, 11, 0.2); color: var(--orange); border: 1px solid var(--orange); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0% { opacity: 0.8; } 50% { opacity: 1; } 100% { opacity: 0.8; } }
+
+    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card-stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .stat-label { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-value { font-size: 30px; font-weight: 700; margin-top: 6px; }
+    .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    .grid-charts { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 24px; }
+    @media (max-width: 900px) { .grid-charts { grid-template-columns: 1fr; } }
+    .card-chart { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .chart-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+
+    .recent-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    .recent-table th, .recent-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    .recent-table th { color: var(--text-muted); font-weight: 600; }
+    .tag-local { color: var(--accent); font-weight: 600; }
+    .tag-cloud { color: var(--orange); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Cloud Bursting Framework: Live Observability</h1>
+      <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;">Hybrid On-Premise to AWS Lambda Elastic Autoscaling</p>
+    </div>
+    <div id="burst-badge" class="badge badge-off">
+      <span id="badge-dot">●</span> <span id="badge-text">BURST: STANDBY (Local Only)</span>
+    </div>
+  </header>
+
+  <!-- Key Metrics Row -->
+  <div class="grid-stats">
+    <div class="card-stat">
+      <div class="stat-label">Current Queue Depth</div>
+      <div id="stat-queue-depth" class="stat-value">0</div>
+      <div id="stat-oldest-age" class="stat-sub">Oldest message: 0s</div>
+    </div>
+    <div class="card-stat">
+      <div class="stat-label">Total Jobs Processed</div>
+      <div id="stat-total-jobs" class="stat-value">0</div>
+      <div id="stat-job-split" class="stat-sub">0 Local | 0 Cloud</div>
+    </div>
+    <div class="card-stat">
+      <div class="stat-label">Offload Ratio</div>
+      <div id="stat-offload-pct" class="stat-value">0.0%</div>
+      <div class="stat-sub">Offloaded to AWS Lambda</div>
+    </div>
+    <div class="card-stat">
+      <div class="stat-label">Hourly Cost Estimate</div>
+      <div id="stat-hourly-cost" class="stat-value">$0.0000</div>
+      <div class="stat-sub">Cap: $0.10 / hr (Circuit Breaker)</div>
+    </div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="grid-charts">
+    <div class="card-chart">
+      <div class="chart-title">Real-Time Queue Depth & Trigger Threshold</div>
+      <canvas id="queueChart" height="120"></canvas>
+    </div>
+    <div class="card-chart">
+      <div class="chart-title">Workload Distribution</div>
+      <canvas id="splitChart" height="120"></canvas>
+    </div>
+  </div>
+
+  <!-- Processing Latency Comparison & Recent Jobs -->
+  <div class="grid-charts">
+    <div class="card-chart">
+      <div class="chart-title">Latency Comparison (p50 / p95 Turnaround)</div>
+      <canvas id="latencyChart" height="120"></canvas>
+    </div>
+    <div class="card-chart">
+      <div class="chart-title">Recent Processed Jobs</div>
+      <table class="recent-table">
+        <thead>
+          <tr>
+            <th>Job ID</th>
+            <th>Worker</th>
+            <th>Duration</th>
+            <th>Turnaround</th>
+          </tr>
+        </thead>
+        <tbody id="recent-jobs-body">
+          <tr><td colspan="4" style="text-align: center; color: var(--text-muted);">Waiting for job submissions...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
