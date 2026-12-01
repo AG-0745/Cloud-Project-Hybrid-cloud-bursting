@@ -1,0 +1,33 @@
+{
+  "name": "cloud-bursting-framework",
+  "version": "1.0.0",
+  "description": "Hybrid On-Premise Cloud Bursting Framework for Spiky Workloads",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix api install && npm --prefix controller install && npm --prefix dashboard install && npm --prefix load-generator install && npm --prefix workers/local-worker install",
+    "start:api": "node api/src/server.js",
+    "start:worker": "node workers/local-worker/src/worker.js",
+    "start:controller": "node controller/src/controller.js",
+    "start:dashboard": "node dashboard/server.js",
+    "test:pipeline": "node test-local-pipeline.js",
+    "test:experiments": "node scripts/run-all-experiments.js"
+  },
+  "keywords": [
+    "cloud-bursting",
+    "aws",
+    "sqs",
+    "s3",
+    "lambda",
+    "hybrid-cloud"
+  ],
+  "author": "Cloud Computing Lab",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-cloudwatch-logs": "^3.1175.0",
+    "@aws-sdk/client-lambda": "^3.1175.0",
+    "@aws-sdk/client-s3": "^3.1175.0",
+    "@aws-sdk/client-sqs": "^3.1175.0",
+    "dotenv": "^18.0.10",
+    "sharp": "^0.35.5"
+  }
+}

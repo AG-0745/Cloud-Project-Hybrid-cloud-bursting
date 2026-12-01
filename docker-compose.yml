@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # Capped local worker pool (Simulating on-premise lab server capacity)
+  local-worker-1:
+    build:
+      context: .
+      dockerfile: workers/local-worker/Dockerfile
+    environment:
+      - USE_MOCK=true
+      - WORKER_ID=docker-worker-1
+      - SQS_QUEUE_URL=mock-sqs-queue
+      - S3_BUCKET_NAME=cloud-burst-workload-bucket
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+  local-worker-2:
+    build:
+      context: .
+      dockerfile: workers/local-worker/Dockerfile
+    environment:
+      - USE_MOCK=true
+      - WORKER_ID=docker-worker-2
+      - SQS_QUEUE_URL=mock-sqs-queue
+      - S3_BUCKET_NAME=cloud-burst-workload-bucket
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped

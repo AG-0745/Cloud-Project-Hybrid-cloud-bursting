@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment and Secrets (CRITICAL: Never commit .env or credentials)
+.env
+*.pem
+*.key
+
+# Local Mock Storage & Queue Data
+data/
+uploads/
+temp/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Experiment runtime logs (keep results.csv tracked)
+logs/
+!docs/experiments/results.csv
